@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雞歪倉鼠 Cheeky Hamster｜倉鼠習性不定時炸彈小遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40">
+            <circle cx="32" cy="32" r="30" fill="#FFE699" stroke="#2D221E" stroke-width="3"/>
+            <circle cx="16" cy="18" r="8" fill="#F5B041" stroke="#2D221E" stroke-width="3"/>
+            <circle cx="48" cy="18" r="8" fill="#F5B041" stroke="#2D221E" stroke-width="3"/>
+            <ellipse cx="32" cy="36" rx="22" ry="19" fill="#FAD7A0" stroke="#2D221E" stroke-width="3"/>
+            <ellipse cx="19" cy="40" rx="6" ry="4.5" fill="#FF8DA1" opacity="0.75"/>
+            <ellipse cx="45" cy="40" rx="6" ry="4.5" fill="#FF8DA1" opacity="0.75"/>
+            <path d="M18 30 L26 30" stroke="#2D221E" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="32" r="2.2" fill="#2D221E"/>
+            <path d="M38 30 L46 30" stroke="#2D221E" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="42" cy="32" r="2.2" fill="#2D221E"/>
+            <ellipse cx="32" cy="36" rx="2.8" ry="2" fill="#E67E22"/>
+            <path d="M27 41 Q32 45 38 39" fill="none" stroke="#2D221E" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1><span id="brandTitleText">雞歪倉鼠</span> <span class="brand-en">CHEEKY HAMSTER</span></h1>
+          <p class="brand-sub" id="brandSubText">倉鼠習性 × 不定時炸彈 × 彩虹外觀工坊</p>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Main navigation">
+        <button class="nav-pill active" id="tabCustomize" type="button">🎨 外觀工坊</button>
+        <button class="nav-pill" id="tabGame" type="button">🎮 養鼠實戰</button>
+        <button class="nav-pill" id="tabCloud" type="button">🏆 雲端造型牆</button>
+        <button class="nav-pill" id="btnEncyclopedia" type="button"><span id="dexBtnLabel">📖 習性圖鑑</span> <span class="badge-count" id="dexBadge">0/8</span></button>
+        <select class="lang-select" id="langSelect" aria-label="Language selector">
+          <option value="zh-TW">🇹🇼 繁體中文</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+        <button class="icon-btn" id="btnSound" type="button" aria-pressed="true">🔊</button>
+      </nav>
+    </header>
+
+    <!-- View 1: Customizer Studio -->
+    <main id="viewCustomize" class="view active">
+      <section class="studio-grid">
+        <div class="card preview-panel">
+          <div class="panel-head">
+            <span class="tag-pill" id="previewPillText">即時外觀預覽</span>
+            <span class="hamster-name-tag" id="previewNameTag">阿肥大爺</span>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+            <div class="speech-bubble" id="previewSpeech">本鼠今天心情普通，別隨便碰我。</div>
+            <div class="preview-hamster-wrap" id="previewHamsterWrap"></div>
+            <div class="stage-floor"></div>
+          </div>
+
+          <div class="preview-quick-actions">
+            <button type="button" class="btn btn-soft" id="btnPreviewPoke">👆 戳一下看看反應</button>
+            <button type="button" class="btn btn-soft" id="btnRandomLook">🎲 隨機雞歪造型</button>
+          </div>
+
+          <button type="button" class="btn btn-cloud-share" id="btnShareFromStudio">📸 投稿到雲端造型牆</button>
+
+          <div class="summary-chips" id="lookSummaryChips"></div>
+        </div>
+
+        <div class="card controls-panel">
+          <div class="control-block">
+            <label class="control-label" for="hamsterNameInput" id="lblNameText">1. 幫你的主子取個名字</label>
+            <div class="name-row">
+              <input id="hamsterNameInput" type="text" maxlength="16" value="阿肥大爺" />
+              <button type="button" class="btn btn-mini" id="btnRandomName">隨機名</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label" id="lblColorText">2. 選擇毛色（全彩虹色系＋經典自然色＋自訂）</span>
+              <span class="selected-hint" id="colorLabelHint">蜜橘橙</span>
+            </div>
+            <div class="swatch-group-label" id="grpNaturalText">經典倉鼠色</div>
+            <div class="swatch-grid" id="naturalSwatches"></div>
+            <div class="swatch-group-label" id="grpRainbowText">🌈 彩虹全色系 & 夢幻特調</div>
+            <div class="swatch-grid" id="rainbowSwatches"></div>
+            <div class="custom-color-row">
+              <label for="customColorPicker" id="lblCustomColorText">🎨 自訂任意顏色：</label>
+              <input type="color" id="customColorPicker" value="#ff9f43" />
+              <span id="customColorHex">#FF9F43</span>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label" id="lblPatternText">3. 選擇毛皮紋路</span>
+              <span class="selected-hint" id="patternLabelHint">背線三線</span>
+            </div>
+            <div class="option-pills" id="patternOptions"></div>
+          </div>
+
+          <div class="control-block two-col">
+            <div>
+              <span class="control-label" id="lblEyeText">4. 眼神氣質</span>
+              <div class="option-pills compact" id="eyeOptions"></div>
+            </div>
+            <div>
+              <span class="control-label" id="lblAccText">5. 頭頂配件</span>
+              <div class="option-pills compact" id="accOptions"></div>
+            </div>
+          </div>
+
+          <div class="control-block start-block">
+            <span class="control-label" id="lblModeText">6. 選擇模式並開局</span>
+            <div class="mode-selector">
+              <label class="mode-card selected" id="modeChallengeCard">
+                <input type="radio" name="gameMode" value="challenge" checked />
+                <strong id="modeChallengeTitle">⏱️ 90 秒飼主考驗</strong>
+                <small id="modeChallengeDesc">在不定時炸彈連環轟炸下撐過一天，結算評分！</small>
+              </label>
+              <label class="mode-card" id="modeSandboxCard">
+                <input type="radio" name="gameMode" value="sandbox" />
+                <strong id="modeSandboxTitle">🌿 佛系無限模式</strong>
+                <small id="modeSandboxDesc">沒有倒數壓力，自由體驗各種倉鼠習性事件。</small>
+              </label>
+            </div>
+            <button type="button" class="btn btn-primary btn-start" id="btnStartGame">
+              🚀 帶牠進籠子（開始養鼠）
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Game Arena -->
+    <main id="viewGame" class="view">
+      <section class="hud-bar card">
+        <div class="hud-identity">
+          <div class="hud-title-row">
+            <span class="hud-name" id="hudHamsterName">阿肥大爺</span>
+            <span class="hud-mode-badge" id="hudModeBadge">90秒飼主考驗</span>
+          </div>
+          <div class="hud-stats-inline">
+            <span><span id="hudTimeLabel">⏱️ 時間</span> <strong id="hudTime">90s</strong></span>
+            <span><span id="hudScoreLabel">🏆 分數</span> <strong id="hudScore">0</strong></span>
+            <span><span id="hudDefusedLabel">💣 已拆彈</span> <strong id="hudDefused">0</strong></span>
+          </div>
+        </div>
+
+        <div class="meters-grid">
+          <div class="meter-item" data-meter="sanity">
+            <div class="meter-label"><span id="lblMeterSanity">🧠 主人理智</span><strong id="valSanity">100%</strong></div>
+            <div class="meter-track"><div class="meter-fill sanity" id="barSanity" style="width:100%"></div></div>
+          </div>
+          <div class="meter-item" data-meter="hydration">
+            <div class="meter-label"><span id="lblMeterHydration">💧 倉鼠水分</span><strong id="valHydration">85%</strong></div>
+            <div class="meter-track"><div class="meter-fill hydration" id="barHydration" style="width:85%"></div></div>
+          </div>
+          <div class="meter-item" data-meter="hunger">
+            <div class="meter-label"><span id="lblMeterHunger">🌻 飽足程度</span><strong id="valHunger">85%</strong></div>
+            <div class="meter-track"><div class="meter-fill hunger" id="barHunger" style="width:85%"></div></div>
+          </div>
+          <div class="meter-item" data-meter="cleanliness">
+            <div class="meter-label"><span id="lblMeterClean">🧼 籠舍整潔</span><strong id="valClean">90%</strong></div>
+            <div class="meter-track"><div class="meter-fill clean" id="barClean" style="width:90%"></div></div>
+          </div>
+          <div class="meter-item" data-meter="sass">
+            <div class="meter-label"><span id="lblMeterSass">😤 雞歪暴躁</span><strong id="valSass">20%</strong></div>
+            <div class="meter-track"><div class="meter-fill sass" id="barSass" style="width:20%"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button type="button" class="btn btn-mini" id="btnPause">⏸️ 暫停</button>
+          <button type="button" class="btn btn-mini" id="btnRestart">🔄 重來</button>
+        </div>
+      </section>
+
+      <section class="arena-grid">
+        <div class="card cage-card" id="cageCard">
+          <div class="cage-header">
+            <span class="cage-status-text" id="cageStatusText">籠內目前風平浪靜…暫時的。</span>
+            <button type="button" class="btn btn-provoke" id="btnProvoke">😈 挑釁牠（立刻觸發事件）</button>
+          </div>
+
+          <div class="cage-stage" id="cageStage">
+            <div class="cage-bars" id="cageBars" aria-hidden="true"></div>
+
+            <button type="button" class="cage-prop prop-wheel" id="propWheel" data-prop="wheel">
+              <div class="wheel-graphic" id="wheelGraphic">
+                <div class="wheel-rim"></div>
+                <div class="wheel-spokes"></div>
+              </div>
+              <span class="prop-tag" id="propWheelTag">🎡 滾輪</span>
+              <span class="prop-alert" hidden>!</span>
+            </button>
+
+            <button type="button" class="cage-prop prop-nest" id="propNest" data-prop="nest">
+              <div class="nest-graphic">🏠</div>
+              <div class="stink-cloud" id="stinkCloud" hidden>💨🤢</div>
+              <span class="prop-tag" id="propNestTag">小窩</span>
+              <span class="prop-alert" hidden>!</span>
+            </button>
+
+            <button type="button" class="cage-prop prop-water" id="propWater" data-prop="water">
+              <div class="water-graphic" id="waterGraphic">🥣💧</div>
+              <div class="puddle-graphic" id="puddleGraphic" hidden>💦</div>
+              <span class="prop-tag" id="propWaterTag">水碗/水瓶</span>
+              <span class="prop-alert" hidden>!</span>
+            </button>
+
+            <button type="button" class="cage-prop prop-food" id="propFood" data-prop="food">
+              <div class="food-graphic" id="foodGraphic">🌻🌾</div>
+              <span class="prop-tag" id="propFoodTag">食盆</span>
+              <span class="prop-alert" hidden>!</span>
+            </button>
+
+            <div class="cage-hamster-slot" id="cageHamsterSlot">
+              <div class="speech-bubble cage-bubble" id="cageSpeech">盯著你看，直到你心裡發毛。</div>
+              <button type="button" class="hamster-click-target" id="cageHamsterBtn">
+                <div id="cageHamsterSvg"></div>
+              </button>
+              <div class="pee-stream" id="peeStream" hidden>💦💦💦</div>
+            </div>
+
+            <div class="floating-toasts" id="floatingToasts" aria-live="polite"></div>
+          </div>
+
+          <div class="care-dock">
+            <button type="button" class="care-btn" data-action="water">
+              <span class="care-icon">💧</span>
+              <span class="care-name" id="careWaterName">補水 / 擦乾</span>
+              <span class="care-hint" id="careWaterHint">解打翻・哄喝水</span>
+            </button>
+            <button type="button" class="care-btn" data-action="feed">
+              <span class="care-icon">🌻</span>
+              <span class="care-name" id="careFeedName">餵瓜子 / 順頰</span>
+              <span class="care-hint" id="careFeedHint">解挑食・清腮幫</span>
+            </button>
+            <button type="button" class="care-btn" data-action="clean">
+              <span class="care-icon">🧹</span>
+              <span class="care-name" id="careCleanName">換木屑 / 擦尿</span>
+              <span class="care-hint" id="careCleanHint">解尿窩・擦手尿</span>
+            </button>
+            <button type="button" class="care-btn" data-action="hold">
+              <span class="care-icon">🤲</span>
+              <span class="care-name" id="careHoldName">抱抱安撫</span>
+              <span class="care-hint" id="careHoldHint">降暴躁(小心噴尿!)</span>
+            </button>
+            <button type="button" class="care-btn" data-action="toy">
+              <span class="care-icon">🪵</span>
+              <span class="care-name" id="careToyName">磨牙 / 滴輪油</span>
+              <span class="care-hint" id="careToyHint">解咬籠・解吵輪</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card bombs-card">
+            <div class="panel-head">
+              <h2 id="bombsHeaderText">💣 不定時炸彈警報</h2>
+              <span class="bomb-counter" id="activeBombCount">0 個進行中</span>
+            </div>
+            <div class="bombs-list" id="bombsList"></div>
+          </div>
+
+          <div class="card log-card">
+            <div class="panel-head">
+              <h3 id="logHeaderText">📜 雞歪實況紀錄</h3>
+            </div>
+            <ul class="event-log" id="eventLog"></ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- View 3: Cloud Look Wall & Leaderboard (Full CRUD) -->
+    <main id="viewCloud" class="view">
+      <section class="card cloud-header-card">
+        <div class="cloud-title-row">
+          <div>
+            <h2 id="cloudTitleText">🏆 雲端玩家造型牆 & 排行榜</h2>
+            <p class="cloud-sub" id="cloudSubText">與其他瀏覽器／裝置共享！查看大家捏的彩虹倉鼠與高分紀錄，也可直接編輯或套用造型。</p>
+          </div>
+          <div class="cloud-actions-top">
+            <button type="button" class="btn btn-primary" id="btnCloudPublish">➕ 上傳目前倉鼠</button>
+            <button type="button" class="btn btn-soft" id="btnCloudRefresh">🔄 重新整理</button>
+          </div>
+        </div>
+
+        <div class="cloud-status-banner" id="cloudStatusBanner" hidden></div>
+
+        <div class="cloud-toolbar">
+          <input type="search" id="cloudSearchInput" class="cloud-search" placeholder="搜尋倉鼠名、飼主或宣言..." />
+          <div class="cloud-sort-tabs">
+            <button type="button" class="opt-pill active" id="sortScoreBtn">🔥 最高分排行</button>
+            <button type="button" class="opt-pill" id="sortRecentBtn">🕒 最新投稿</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cloud-grid" id="cloudGrid"></section>
+    </main>
+  </div>
+
+  <!-- Encyclopedia Modal -->
+  <div class="modal-backdrop" id="dexModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="dexTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="dexTitle">📖 雞歪倉鼠習性圖鑑</h2>
+          <p class="modal-sub" id="dexSub">玩遊戲拆彈即可解鎖！認識「雞歪行為」背後的自然科學原因。</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeDexModal" aria-label="Close">✕</button>
+      </div>
+      <div class="dex-grid" id="dexGrid"></div>
+    </div>
+  </div>
+
+  <!-- Game Over / Result Modal -->
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="result-badge" id="resultGrade">S</div>
+      <h2 id="resultTitle">今日飼主生存結算！</h2>
+      <p class="result-subtitle" id="resultSubtitle"></p>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="result-actions-col">
+        <button type="button" class="btn btn-cloud-share" id="btnUploadResult">🏆 上傳成績與造型到雲端</button>
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btnPlayAgain">🔄 再挑戰一局</button>
+          <button type="button" class="btn btn-soft" id="btnBackCustomize">🎨 幫倉鼠換造型</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloud Create / Edit Modal -->
+  <div class="modal-backdrop" id="cloudFormModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cloudFormTitle">
+      <div class="modal-head">
+        <h2 id="cloudFormTitle">📸 投稿倉鼠到雲端牆</h2>
+        <button type="button" class="icon-btn" id="closeCloudFormModal" aria-label="Close">✕</button>
+      </div>
+      <form id="cloudEntryForm" class="cloud-form">
+        <div class="cloud-form-preview" id="cloudFormPreview"></div>
+        <label class="form-field">
+          <span id="cloudLblOwner">飼主暱稱</span>
+          <input type="text" id="cloudOwnerInput" maxlength="30" required placeholder="例如：采寧、小明..." />
+        </label>
+        <label class="form-field">
+          <span id="cloudLblHamster">倉鼠名字</span>
+          <input type="text" id="cloudHamsterInput" maxlength="30" required />
+        </label>
+        <label class="form-field">
+          <span id="cloudLblMotto">雞歪宣言</span>
+          <input type="text" id="cloudMottoInput" maxlength="120" placeholder="寫一句倉鼠的心聲（最多 120 字）" />
+        </label>
+        <label class="form-checkbox" id="cloudSyncLookRow" hidden>
+          <input type="checkbox" id="cloudSyncLookCheck" />
+          <span id="cloudLblSyncLook">同時更新為我現在捏的造型與分數</span>
+        </label>
+        <div class="cloud-form-error" id="cloudFormError" hidden></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-soft" id="btnCloudCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="btnCloudSave">💾 儲存到雲端</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="hamster-svg.js"></script>
+  <script src="events.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
